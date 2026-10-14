@@ -1,0 +1,19 @@
+README.md
+  s_b042fdbbcf51d3::t_ff3f5ccb282718 110-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "27d3da625a4f22fc33a5977d8d981ce446f5c33a",
+  "prompts": {},
+  "sessions": {
+    "s_b042fdbbcf51d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f572592a-1216-4f9c-84cb-1e8dbc2eb0fb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Petr Benes <petr.benes@gooddata.com>"
+    }
+  }
+}
