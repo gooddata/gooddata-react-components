@@ -4,7 +4,7 @@ docker/.config
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.5",
-  "base_commit_sha": "302667575b623c04a60a1c42de2b55b0fa91369c",
+  "base_commit_sha": "77764dadb93b35a214fc9e74ece513bffe93209d",
   "prompts": {},
   "sessions": {
     "s_f64b6e28b178a1": {
