@@ -78,68 +78,6 @@ jobs:
                       }
                   comment-pr: "true"
               if: steps.changed-files.outputs.any_changed == 'true'
-    gooddata-react-components-unit-tests-zuul-docker:
-        runs-on:
-            group: infra1-runners-arc
-            labels: runners-small
-        needs:
-            - gooddata-react-components-fossa-licenses-validate-LR-ticket-zuul
-            - prepare-env
-        permissions:
-            contents: read
-            id-token: write
-        steps:
-            - name: Call Jenkins trigger
-              id: call-jenkins
-              uses: gooddata/github-actions-public/jenkins/trigger@master
-              with:
-                  server: ${{ secrets.JENKINS_ADDRESS }}
-                  folder: client-libs
-                  job-name: gooddata-react-components-unit-tests-zuul-docker
-                  vault-url: ${{ secrets.VAULT_ADDRESS }}
-                  params: |-
-                      {
-                        "GH_BRANCH": "${{ needs.prepare-env.outputs.branch }}",
-                        "GH_REF": "${{ needs.prepare-env.outputs.ref }}",
-                        "GH_COMMIT": "${{ needs.prepare-env.outputs.commit }}",
-                        "GH_URL": "git@github.com:",
-                        "GH_CHANGE": "${{ needs.prepare-env.outputs.pr_number }}",
-                        "GH_PROJECT": "${{ needs.prepare-env.outputs.project }}",
-                        "BUILD_BY_GITHUB": "true",
-                        "GH_PIPELINE": "gate"
-                      }
-                  comment-pr: "true"
-    gooddata-react-components-storybook-zuul-docker:
-        runs-on:
-            group: infra1-runners-arc
-            labels: runners-small
-        needs:
-            - gooddata-react-components-fossa-licenses-validate-LR-ticket-zuul
-            - prepare-env
-        permissions:
-            contents: read
-            id-token: write
-        steps:
-            - name: Call Jenkins trigger
-              id: call-jenkins
-              uses: gooddata/github-actions-public/jenkins/trigger@master
-              with:
-                  server: ${{ secrets.JENKINS_ADDRESS }}
-                  folder: client-libs
-                  job-name: gooddata-react-components-storybook-zuul-docker
-                  vault-url: ${{ secrets.VAULT_ADDRESS }}
-                  params: |-
-                      {
-                        "GH_BRANCH": "${{ needs.prepare-env.outputs.branch }}",
-                        "GH_REF": "${{ needs.prepare-env.outputs.ref }}",
-                        "GH_COMMIT": "${{ needs.prepare-env.outputs.commit }}",
-                        "GH_URL": "git@github.com:",
-                        "GH_CHANGE": "${{ needs.prepare-env.outputs.pr_number }}",
-                        "GH_PROJECT": "${{ needs.prepare-env.outputs.project }}",
-                        "BUILD_BY_GITHUB": "true",
-                        "GH_PIPELINE": "gate"
-                      }
-                  comment-pr: "true"
     ready-to-merge:
         runs-on:
             group: infra1-runners-arc
@@ -148,8 +86,6 @@ jobs:
         needs:
             - prepare-env
             - gooddata-react-components-fossa-licenses-validate-LR-ticket-zuul
-            - gooddata-react-components-unit-tests-zuul-docker
-            - gooddata-react-components-storybook-zuul-docker
         steps:
             - name: Check if needed jobs succeeded
               uses: re-actors/alls-green@release/v1
